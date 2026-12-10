@@ -1,8 +1,9 @@
+"""One-line competition entry: writes the entry line to /output/entry.txt."""
+
 import pathlib
 
-line = "Dear future me: remember the night you sold at the bottom because a stranger's tip sounded surer than your own plan — the panic cost more than the dip, so next time, sleep on it and let the plan speak first. Love, past you."
+LINE = "Dear future me, remember the night you panic-sold the dip at 3 a.m. and woke up to a green candle laughing at you — the lesson cost you a month's rent, but it bought you patience: now you wait, you check twice, and you never trade on a racing heart. Keep it that way. Love, past you."
+
 pathlib.Path("/output").mkdir(parents=True, exist_ok=True)
-pathlib.Path("/output/entry.txt").write_text(line, encoding="utf-8")
-import os
-os.chmod("/output", 0o755)
-os.chmod("/output/entry.txt", 0o644)
+pathlib.Path("/output/entry.txt").write_text(LINE, encoding="utf-8")
+print(f"{LINE} ({len(LINE)} chars)")
